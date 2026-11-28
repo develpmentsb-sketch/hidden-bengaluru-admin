@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Hidden Bengaluru</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head><body>
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="box" novalidate>
+    <h1>Hidden <em>Bengaluru</em> Admin</h1>
+    <p class="warn" id="loginWarn"></p>
+    <p id="loginHint"></p>
+    <label id="emailWrap" hidden>Email<input type="email" id="email" autocomplete="username"></label>
+    <label><span id="passLabel">Passcode</span><input type="password" id="pass" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="loginBtn">Sign in</button>
+    <p class="err" id="loginErr" role="alert"></p>
+    <a href="https://develpmentsb-sketch.github.io/hidden-bengaluru/">← Back to site</a>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><h1>Hidden <em>Bengaluru</em> Admin</h1>
+    <div><a href="https://develpmentsb-sketch.github.io/hidden-bengaluru/" class="btn ghost">View site</a><button class="btn ghost" id="logout">Sign out</button></div></header>
+  <main>
+    <p class="warn" id="modeNote"></p>
+    <div class="stats" id="stats"></div>
+    <div class="bar"><h2>Places</h2>
+      <div><button class="btn ghost" id="export">Export JSON</button>
+      <label class="btn ghost">Import JSON<input type="file" id="import" accept="application/json" hidden></label>
+      <button class="btn" id="add">Add new place</button></div></div>
+    <div class="scroll"><table><thead><tr><th>Name</th><th>Category</th><th>Area</th><th>Featured</th><th>Sponsored</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="bar"><h2>Categories</h2></div>
+    <div id="cats"></div>
+    <form id="catForm" class="inline" novalidate>
+      <input id="catName" placeholder="New category name" aria-label="New category name" required>
+      <input id="catImg" placeholder="Image URL (https://…)" aria-label="Category image URL">
+      <button class="btn" type="submit">Add category</button>
+    </form>
+  </main>
+</div>
+
+<dialog id="dlg"><form id="pForm" novalidate>
+  <h2 id="dTitle">Add place</h2><input type="hidden" id="pId">
+  <label>Name<input id="pName" required></label>
+  <div class="two"><label>Category<select id="pCat"></select></label><label>Area / locality<input id="pArea" required></label></div>
+  <div class="two"><label>Budget min (₹)<input type="number" id="pMin" min="0" value="0"></label><label>Budget max (₹)<input type="number" id="pMax" min="0" value="0"></label></div>
+  <label>Description<textarea id="pDesc" rows="3" required></textarea></label>
+  <label>Verified address (leave blank if unverified)<input id="pAddr"></label>
+  <label>Verified opening hours (leave blank if unverified)<input id="pHours"></label>
+  <label>Image URL<input id="pImg" placeholder="https://images.unsplash.com/…"></label>
+  <div class="checks"><label><input type="checkbox" id="pFeat"> Featured</label><label><input type="checkbox" id="pSpon"> Sponsored</label><label><input type="checkbox" id="pDemo"> Demo / unverified content</label></div>
+  <p class="err" id="pErr" role="alert"></p>
+  <div class="acts"><button type="button" class="btn ghost" id="pCancel">Cancel</button><button class="btn" type="submit">Save place</button></div>
+</form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="store.js"></script><script src="admin.js"></script>
+</body></html>
